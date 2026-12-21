@@ -1,8 +1,7 @@
 import api from '../api/axiosClient';
 
-const assetBase =
-  import.meta.env.VITE_ASSET_URL || new URL(api.defaults.baseURL, window.location.origin).origin;
-const absoluteLogoUrl = (url) => (url ? new URL(url, assetBase).href : null);
+import { assetUrl } from '../utils/assetUrl';
+const absoluteLogoUrl = (url) => assetUrl(url);
 
 export const brandingService = {
   getLogo: async () => absoluteLogoUrl((await api.get('/settings/logo')).data.data.url),

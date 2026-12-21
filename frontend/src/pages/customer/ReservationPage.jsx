@@ -22,6 +22,10 @@ export default function ReservationPage() {
   }, []);
   const submit = (event) => {
     event.preventDefault();
+    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+      window.alert('Đây là bản demo. Yêu cầu đặt bàn không được gửi.');
+      return;
+    }
     const data = new FormData(event.currentTarget);
     const branch = branches.find((item) => String(item.id) === data.get('branch'));
     const subject = encodeURIComponent('Yêu cầu đặt bàn Aurelis');

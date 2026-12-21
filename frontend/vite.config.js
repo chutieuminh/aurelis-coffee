@@ -1,10 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => ({
   plugins: [react()],
-  base: "/aurelis-coffee/",
+  base: command === "serve" && !isPreview ? "/" : "/aurelis-coffee/",
   server: {
     port: 5173,
   },
-});
+}));

@@ -2,7 +2,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { authService } from '../services/authService';
 
 const AuthContext = createContext(null);
+const demo = import.meta.env.VITE_DEMO_MODE === 'true';
 const readUser = () => {
+  if (demo) return null;
   try {
     return JSON.parse(
       localStorage.getItem('aurelis_user') || sessionStorage.getItem('aurelis_user'),
@@ -15,10 +17,11 @@ const readUser = () => {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readUser);
   const [authLoading, setAuthLoading] = useState(() =>
-    Boolean(localStorage.getItem('aurelis_token') || sessionStorage.getItem('aurelis_token')),
+    !demo && Boolean(localStorage.getItem('aurelis_token') || sessionStorage.getItem('aurelis_token')),
   );
 
   useEffect(() => {
+    if (demo) return;
     if (!localStorage.getItem('aurelis_token') && !sessionStorage.getItem('aurelis_token')) return;
     let active = true;
     authService

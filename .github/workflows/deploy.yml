@@ -35,13 +35,14 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Copy uploaded images
-        run: |
-          mkdir -p frontend/public/uploads
-          cp -r backend/uploads/. frontend/public/uploads/
+      - name: Prepare demo images
+        working-directory: frontend
+        run: node scripts/prepare-demo-assets.mjs
 
       - name: Build frontend
         working-directory: frontend
+        env:
+          VITE_DEMO_MODE: "true"
         run: npm run build
 
       - name: Configure GitHub Pages

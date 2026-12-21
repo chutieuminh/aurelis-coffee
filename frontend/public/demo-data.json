@@ -1,418 +1,25 @@
 {
-  "source": "SQL seed (catalogue only; product and branch images require live export)",
+  "source": "Public catalogue snapshot from local API",
   "products": [
     {
       "id": 1,
-      "category_id": 1,
       "product_code": "AUR-SIG-001",
-      "name": "Latte Đặc Trưng Aurelis",
+      "name": "Aurelis Signature Latte",
       "slug": "aurelis-signature-latte",
-      "description": "Latte Đặc Trưng Aurelis được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
+      "description": "Sự hòa quyện hoàn hảo giữa ristretto đậm đà và dòng sữa tươi đánh nóng mượt mà, mang trọn vẹn dấu ấn tinh tế của Aurelis.",
       "base_price": 65000,
-      "image": null,
+      "image": "/uploads/product-1791204378200-625932.jpg",
       "status": "ACTIVE",
       "is_featured": 1,
       "is_bestseller": 1,
-      "category_name": "Đặc trưng",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
-          "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
-      "sizes": [
-        {
-          "id": 1,
-          "size_name": "S",
-          "extra_price": 0
-        },
-        {
-          "id": 26,
-          "size_name": "M",
-          "extra_price": 10000
-        },
-        {
-          "id": 51,
-          "size_name": "L",
-          "extra_price": 20000
-        }
-      ]
-    },
-    {
-      "id": 2,
+      "created_at": "2026-10-04T11:18:06.000Z",
       "category_id": 1,
-      "product_code": "AUR-SIG-002",
-      "name": "Caramel Macchiato Ánh Vàng",
-      "slug": "golden-caramel-macchiato",
-      "description": "Caramel Macchiato Ánh Vàng được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 69000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 1,
-      "category_name": "Đặc trưng",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
-          "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
+      "category_name": "Aurelis Signatures",
+      "rating": 5,
+      "review_count": 1,
       "sizes": [
         {
-          "id": 2,
-          "size_name": "S",
-          "extra_price": 0
-        },
-        {
-          "id": 27,
-          "size_name": "M",
-          "extra_price": 10000
-        },
-        {
-          "id": 52,
-          "size_name": "L",
-          "extra_price": 20000
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "category_id": 1,
-      "product_code": "AUR-SIG-003",
-      "name": "Mocha Nhung Mịn",
-      "slug": "velvet-mocha",
-      "description": "Mocha Nhung Mịn được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 72000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 0,
-      "category_name": "Đặc trưng",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
           "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
-      "sizes": [
-        {
-          "id": 3,
-          "size_name": "S",
-          "extra_price": 0
-        },
-        {
-          "id": 28,
-          "size_name": "M",
-          "extra_price": 10000
-        },
-        {
-          "id": 53,
-          "size_name": "L",
-          "extra_price": 20000
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "category_id": 1,
-      "product_code": "AUR-SIG-004",
-      "name": "Cà Phê Muối Biển",
-      "slug": "sea-salt-coffee",
-      "description": "Cà Phê Muối Biển được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 59000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 1,
-      "category_name": "Đặc trưng",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
-          "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
-      "sizes": [
-        {
-          "id": 4,
-          "size_name": "S",
-          "extra_price": 0
-        },
-        {
-          "id": 29,
-          "size_name": "M",
-          "extra_price": 10000
-        },
-        {
-          "id": 54,
-          "size_name": "L",
-          "extra_price": 20000
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "category_id": 1,
-      "product_code": "AUR-SIG-005",
-      "name": "Espresso Đường Nâu",
-      "slug": "brown-sugar-espresso",
-      "description": "Espresso Đường Nâu được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 62000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Đặc trưng",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
-          "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
-      "sizes": [
-        {
-          "id": 5,
-          "size_name": "S",
-          "extra_price": 0
-        },
-        {
-          "id": 30,
-          "size_name": "M",
-          "extra_price": 10000
-        },
-        {
-          "id": 55,
-          "size_name": "L",
-          "extra_price": 20000
-        }
-      ]
-    },
-    {
-      "id": 6,
-      "category_id": 2,
-      "product_code": "AUR-ESP-001",
-      "name": "Espresso",
-      "slug": "espresso",
-      "description": "Espresso được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 42000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Cà phê Espresso",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
-          "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
-      "sizes": [
-        {
-          "id": 6,
-          "size_name": "S",
-          "extra_price": 0
-        },
-        {
-          "id": 31,
-          "size_name": "M",
-          "extra_price": 10000
-        },
-        {
-          "id": 56,
-          "size_name": "L",
-          "extra_price": 20000
-        }
-      ]
-    },
-    {
-      "id": 7,
-      "category_id": 2,
-      "product_code": "AUR-ESP-002",
-      "name": "Espresso Đôi",
-      "slug": "double-espresso",
-      "description": "Espresso Đôi được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 52000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Cà phê Espresso",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
-      "addons": [
-        {
-          "id": 1,
-          "name": "Thêm shot Espresso",
-          "price": 15000
-        },
-        {
-          "id": 2,
-          "name": "Kem",
-          "price": 10000
-        },
-        {
-          "id": 3,
-          "name": "Sữa",
-          "price": 10000
-        },
-        {
-          "id": 4,
-          "name": "Caramel",
-          "price": 10000
-        },
-        {
-          "id": 5,
-          "name": "Trân châu",
-          "price": 12000
-        }
-      ],
-      "sizes": [
-        {
-          "id": 7,
           "size_name": "S",
           "extra_price": 0
         },
@@ -422,28 +29,11 @@
           "extra_price": 10000
         },
         {
-          "id": 57,
+          "id": 63,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 8,
-      "category_id": 2,
-      "product_code": "AUR-ESP-003",
-      "name": "Americano",
-      "slug": "americano",
-      "description": "Americano được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 49000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 1,
-      "category_name": "Cà phê Espresso",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -471,9 +61,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 2,
+      "product_code": "AUR-SIG-002",
+      "name": "Golden Caramel Macchiato",
+      "slug": "golden-caramel-macchiato",
+      "description": "Lớp bọt sữa bồng bềnh điểm xuyết sốt caramel ánh vàng ngọt ngào, ôm trọn nền espresso đắng nhẹ đầy quyến rũ.",
+      "base_price": 69000,
+      "image": "/uploads/product-1791183347595-310110.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 1,
+      "category_name": "Aurelis Signatures",
+      "rating": 5,
+      "review_count": 1,
       "sizes": [
         {
-          "id": 8,
+          "id": 2,
           "size_name": "S",
           "extra_price": 0
         },
@@ -483,28 +91,11 @@
           "extra_price": 10000
         },
         {
-          "id": 58,
+          "id": 64,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 9,
-      "category_id": 2,
-      "product_code": "AUR-ESP-004",
-      "name": "Cappuccino",
-      "slug": "cappuccino",
-      "description": "Cappuccino được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 59000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Cà phê Espresso",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -532,9 +123,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 3,
+      "product_code": "AUR-SIG-003",
+      "name": "Velvet Mocha",
+      "slug": "velvet-mocha",
+      "description": "Bản giao hưởng giữa sô-cô-la nguyên bản và espresso thượng hạng, mang lại cảm giác mềm mịn như nhung trên đầu lưỡi.",
+      "base_price": 72000,
+      "image": "/uploads/product-1791183463277-344991.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 1,
+      "category_name": "Aurelis Signatures",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 9,
+          "id": 3,
           "size_name": "S",
           "extra_price": 0
         },
@@ -544,28 +153,11 @@
           "extra_price": 10000
         },
         {
-          "id": 59,
+          "id": 65,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 10,
-      "category_id": 2,
-      "product_code": "AUR-ESP-005",
-      "name": "Flat White",
-      "slug": "flat-white",
-      "description": "Flat White được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 62000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Cà phê Espresso",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -593,9 +185,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 4,
+      "product_code": "AUR-SIG-004",
+      "name": "Artisan Sea Salt Coffee",
+      "slug": "artisan-sea-salt-coffee",
+      "description": "Tách cà phê nguyên bản được nâng tầm với lớp kem muối biển đánh bông thủ công, cân bằng hoàn hảo giữa vị đắng, mặn và béo ngậy.",
+      "base_price": 59000,
+      "image": "/uploads/product-1791183527649-618735.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 1,
+      "category_name": "Aurelis Signatures",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 10,
+          "id": 4,
           "size_name": "S",
           "extra_price": 0
         },
@@ -605,28 +215,11 @@
           "extra_price": 10000
         },
         {
-          "id": 60,
+          "id": 66,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 11,
-      "category_id": 2,
-      "product_code": "AUR-ESP-006",
-      "name": "Cà Phê Latte",
-      "slug": "cafe-latte",
-      "description": "Cà Phê Latte được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 59000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 0,
-      "category_name": "Cà phê Espresso",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -654,9 +247,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 5,
+      "product_code": "AUR-SIG-005",
+      "name": "Brown Sugar Espresso",
+      "slug": "brown-sugar-espresso",
+      "description": "Tinh chất espresso đậm đặc hòa quyện cùng vị ngọt thanh mộc mạc của đường nâu mía, tạo nên nốt hương trầm ấm.",
+      "base_price": 62000,
+      "image": "/uploads/product-1791183579668-657274.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 1,
+      "category_name": "Aurelis Signatures",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 11,
+          "id": 5,
           "size_name": "S",
           "extra_price": 0
         },
@@ -666,28 +277,11 @@
           "extra_price": 10000
         },
         {
-          "id": 61,
+          "id": 67,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 12,
-      "category_id": 3,
-      "product_code": "AUR-CB-001",
-      "name": "Cà Phê Ủ Lạnh Nguyên Bản",
-      "slug": "classic-cold-brew",
-      "description": "Cà Phê Ủ Lạnh Nguyên Bản được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 59000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 1,
-      "category_name": "Cà phê ủ lạnh",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -715,9 +309,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 6,
+      "product_code": "AUR-ESP-001",
+      "name": "Classic Espresso",
+      "slug": "classic-espresso",
+      "description": "Chiết xuất nguyên bản dồi dào crema, chắt lọc những nốt hương tinh túy và mạnh mẽ nhất từ hạt cà phê rang mộc.",
+      "base_price": 42000,
+      "image": "/uploads/product-1791183611644-481153.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 2,
+      "category_name": "Classic Espresso",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 12,
+          "id": 6,
           "size_name": "S",
           "extra_price": 0
         },
@@ -727,28 +339,11 @@
           "extra_price": 10000
         },
         {
-          "id": 62,
+          "id": 68,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 13,
-      "category_id": 3,
-      "product_code": "AUR-CB-002",
-      "name": "Cà Phê Ủ Lạnh Kem Vani",
-      "slug": "vanilla-cream-cold-brew",
-      "description": "Cà Phê Ủ Lạnh Kem Vani được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 68000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 0,
-      "category_name": "Cà phê ủ lạnh",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -776,9 +371,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 7,
+      "product_code": "AUR-ESP-002",
+      "name": "Doppio Espresso",
+      "slug": "doppio-espresso",
+      "description": "Trải nghiệm nhân đôi sự bừng tỉnh với hai shot espresso đậm đặc, dành riêng cho những gu thưởng thức mạnh mẽ.",
+      "base_price": 52000,
+      "image": "/uploads/product-1791183634571-832707.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 2,
+      "category_name": "Classic Espresso",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 13,
+          "id": 7,
           "size_name": "S",
           "extra_price": 0
         },
@@ -788,28 +401,11 @@
           "extra_price": 10000
         },
         {
-          "id": 63,
+          "id": 69,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 14,
-      "category_id": 3,
-      "product_code": "AUR-CB-003",
-      "name": "Cà Phê Ủ Lạnh Cam",
-      "slug": "orange-cold-brew",
-      "description": "Cà Phê Ủ Lạnh Cam được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 69000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Cà phê ủ lạnh",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -837,9 +433,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 8,
+      "product_code": "AUR-ESP-003",
+      "name": "Classic Americano",
+      "slug": "classic-americano",
+      "description": "Sự kết hợp thanh tao giữa espresso và nước tinh khiết, giữ trọn hương thơm nguyên bản trong một thức uống nhẹ nhàng, tĩnh lặng.",
+      "base_price": 49000,
+      "image": "/uploads/product-1791183738698-310313.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 2,
+      "category_name": "Classic Espresso",
+      "rating": 4,
+      "review_count": 1,
       "sizes": [
         {
-          "id": 14,
+          "id": 8,
           "size_name": "S",
           "extra_price": 0
         },
@@ -849,28 +463,11 @@
           "extra_price": 10000
         },
         {
-          "id": 64,
+          "id": 70,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 15,
-      "category_id": 3,
-      "product_code": "AUR-CB-004",
-      "name": "Cà Phê Ủ Lạnh Dừa",
-      "slug": "coconut-cold-brew",
-      "description": "Cà Phê Ủ Lạnh Dừa được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 69000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Cà phê ủ lạnh",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -898,9 +495,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 9,
+      "product_code": "AUR-ESP-004",
+      "name": "Artisan Cappuccino",
+      "slug": "artisan-cappuccino",
+      "description": "Tỷ lệ vàng giữa espresso, sữa nóng và lớp bọt sữa dày mịn màng, rắc thêm chút bột cacao đánh thức mọi giác quan.",
+      "base_price": 59000,
+      "image": "/uploads/product-1791183771252-260528.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 2,
+      "category_name": "Classic Espresso",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 15,
+          "id": 9,
           "size_name": "S",
           "extra_price": 0
         },
@@ -910,28 +525,11 @@
           "extra_price": 10000
         },
         {
-          "id": 65,
+          "id": 71,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 16,
-      "category_id": 4,
-      "product_code": "AUR-TEA-001",
-      "name": "Trà Nhài Đào",
-      "slug": "peach-jasmine-tea",
-      "description": "Trà Nhài Đào được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 59000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 1,
-      "category_name": "Trà",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -959,9 +557,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 10,
+      "product_code": "AUR-ESP-005",
+      "name": "Silky Flat White",
+      "slug": "silky-flat-white",
+      "description": "Nền espresso êm ái kết hợp cùng lớp bọt sữa mỏng nhẹ, tôn vinh trọn vẹn hương vị nguyên sơ của hạt cà phê.",
+      "base_price": 62000,
+      "image": "/uploads/product-1791183803674-501917.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 2,
+      "category_name": "Classic Espresso",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 16,
+          "id": 10,
           "size_name": "S",
           "extra_price": 0
         },
@@ -971,28 +587,11 @@
           "extra_price": 10000
         },
         {
-          "id": 66,
+          "id": 72,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 17,
-      "category_id": 4,
-      "product_code": "AUR-TEA-002",
-      "name": "Trà Vải",
-      "slug": "lychee-tea",
-      "description": "Trà Vải được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 62000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Trà",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1020,9 +619,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 11,
+      "product_code": "AUR-ESP-006",
+      "name": "Classic Latte",
+      "slug": "classic-latte",
+      "description": "Biến tấu nhẹ nhàng với lượng sữa nung êm ái, mang đến thức uống ấm áp và thân thuộc cho mọi thời điểm trong ngày.",
+      "base_price": 59000,
+      "image": "/uploads/product-1791183820433-360006.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 2,
+      "category_name": "Classic Espresso",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 17,
+          "id": 11,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1032,28 +649,11 @@
           "extra_price": 10000
         },
         {
-          "id": 67,
+          "id": 73,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 18,
-      "category_id": 4,
-      "product_code": "AUR-TEA-003",
-      "name": "Trà Sữa Earl Grey",
-      "slug": "earl-grey-milk-tea",
-      "description": "Trà Sữa Earl Grey được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 65000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Trà",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1081,9 +681,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 12,
+      "product_code": "AUR-CB-001",
+      "name": "Original Cold Brew",
+      "slug": "original-cold-brew",
+      "description": "Chắt chiu sau nhiều giờ ủ lạnh từ hạt Arabica tuyển chọn, mang đến hương vị thanh mát, mượt mà và giữ nguyên dải hương mộc mạc.",
+      "base_price": 59000,
+      "image": "/uploads/product-1791183846275-969864.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 3,
+      "category_name": "Artisan Cold Brew",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 18,
+          "id": 12,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1093,28 +711,11 @@
           "extra_price": 10000
         },
         {
-          "id": 68,
+          "id": 74,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 19,
-      "category_id": 4,
-      "product_code": "AUR-TEA-004",
-      "name": "Ô Long Macchiato",
-      "slug": "oolong-macchiato",
-      "description": "Ô Long Macchiato được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 65000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Trà",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1142,9 +743,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 13,
+      "product_code": "AUR-CB-002",
+      "name": "Vanilla Cloud Cold Brew",
+      "slug": "vanilla-cloud-cold-brew",
+      "description": "Lớp kem béo ngậy mang hương vani phảng phất tựa đám mây phủ lên nền cà phê ủ lạnh thanh tao.",
+      "base_price": 68000,
+      "image": "/uploads/product-1791183865575-996783.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 3,
+      "category_name": "Artisan Cold Brew",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 19,
+          "id": 13,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1154,28 +773,11 @@
           "extra_price": 10000
         },
         {
-          "id": 69,
+          "id": 75,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 20,
-      "category_id": 5,
-      "product_code": "AUR-MAT-001",
-      "name": "Latte Trà Xanh Cao Cấp",
-      "slug": "premium-matcha-latte",
-      "description": "Latte Trà Xanh Cao Cấp được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 69000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 1,
-      "category_name": "Trà xanh Matcha",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1203,9 +805,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 14,
+      "product_code": "AUR-CB-003",
+      "name": "Tropical Orange Cold Brew",
+      "slug": "tropical-orange-cold-brew",
+      "description": "Sự đột phá đầy sảng khoái giữa vị thanh khiết của cà phê ủ lạnh và những lát cam vàng nhiệt đới mọng nước.",
+      "base_price": 69000,
+      "image": "/uploads/product-1791183888798-44358.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 3,
+      "category_name": "Artisan Cold Brew",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 20,
+          "id": 14,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1215,28 +835,11 @@
           "extra_price": 10000
         },
         {
-          "id": 70,
+          "id": 76,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 21,
-      "category_id": 5,
-      "product_code": "AUR-MAT-002",
-      "name": "Trà Xanh Dâu",
-      "slug": "strawberry-matcha",
-      "description": "Trà Xanh Dâu được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 75000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 1,
-      "is_bestseller": 0,
-      "category_name": "Trà xanh Matcha",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1264,9 +867,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 15,
+      "product_code": "AUR-CB-004",
+      "name": "Toasted Coconut Cold Brew",
+      "slug": "toasted-coconut-cold-brew",
+      "description": "Hương thơm ngậy của dừa sáp nướng hòa quyện tinh tế cùng nền cold brew nguyên bản, đánh thức vị giác một cách êm ái.",
+      "base_price": 69000,
+      "image": "/uploads/product-1791183946567-57381.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 3,
+      "category_name": "Artisan Cold Brew",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 21,
+          "id": 15,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1276,28 +897,11 @@
           "extra_price": 10000
         },
         {
-          "id": 71,
+          "id": 77,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 22,
-      "category_id": 5,
-      "product_code": "AUR-MAT-003",
-      "name": "Trà Xanh Dừa",
-      "slug": "coconut-matcha",
-      "description": "Trà Xanh Dừa được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 72000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Trà xanh Matcha",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1325,9 +929,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 16,
+      "product_code": "AUR-TEA-001",
+      "name": "Trà Nhài Đào",
+      "slug": "tra-nhai-ao",
+      "description": "Nền lục trà nhài thơm ngát kết hợp cùng những lát đào giòn ngọt, mang lại cảm giác thanh mát và nhẹ nhàng.",
+      "base_price": 59000,
+      "image": "/uploads/product-1791183978313-755310.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 4,
+      "category_name": "Premium Botanical Tea",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 22,
+          "id": 16,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1337,28 +959,11 @@
           "extra_price": 10000
         },
         {
-          "id": 72,
+          "id": 78,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 23,
-      "category_id": 6,
-      "product_code": "AUR-NC-001",
-      "name": "Sô-cô-la Bỉ",
-      "slug": "belgian-chocolate",
-      "description": "Sô-cô-la Bỉ được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 65000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Không cà phê",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1386,9 +991,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 17,
+      "product_code": "AUR-TEA-002",
+      "name": "Trà Vải",
+      "slug": "tra-vai",
+      "description": "Trà đen ủ thủ công điểm xuyết trái vải mọng nước cho dư vị ngọt ngào, sâu lắng khó quên.",
+      "base_price": 62000,
+      "image": "/uploads/product-1791184047848-667061.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 4,
+      "category_name": "Premium Botanical Tea",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 23,
+          "id": 17,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1398,28 +1021,11 @@
           "extra_price": 10000
         },
         {
-          "id": 73,
+          "id": 79,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 24,
-      "category_id": 6,
-      "product_code": "AUR-NC-002",
-      "name": "Sữa Vani",
-      "slug": "vanilla-bean-milk",
-      "description": "Sữa Vani được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 59000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Không cà phê",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1447,9 +1053,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 18,
+      "product_code": "AUR-TEA-003",
+      "name": "Trà Sữa Earl Grey",
+      "slug": "tra-sua-earl-grey",
+      "description": "Vị chát nhẹ của hồng trà Bá tước hòa cùng sữa tươi béo ngậy, bung tỏa hương cam Bergamot đặc trưng.",
+      "base_price": 65000,
+      "image": "/uploads/product-1791184072915-368454.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 4,
+      "category_name": "Premium Botanical Tea",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 24,
+          "id": 18,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1459,28 +1083,11 @@
           "extra_price": 10000
         },
         {
-          "id": 74,
+          "id": 80,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
-    },
-    {
-      "id": 25,
-      "category_id": 6,
-      "product_code": "AUR-NC-003",
-      "name": "Kem Caramel Muối",
-      "slug": "salted-caramel-cream",
-      "description": "Kem Caramel Muối được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
-      "base_price": 68000,
-      "image": null,
-      "status": "ACTIVE",
-      "is_featured": 0,
-      "is_bestseller": 0,
-      "category_name": "Không cà phê",
-      "rating": 0,
-      "review_count": 0,
-      "reviews": [],
+      ],
       "addons": [
         {
           "id": 1,
@@ -1508,9 +1115,27 @@
           "price": 12000
         }
       ],
+      "reviews": []
+    },
+    {
+      "id": 19,
+      "product_code": "AUR-TEA-004",
+      "name": "Ô Long Macchiato",
+      "slug": "o-long-macchiato",
+      "description": "Trà Ô long núi cao thanh tao được phủ lớp kem macchiato đặc sánh, tạo nên sự đối lập thú vị giữa vị trà trong trẻo và lớp kem mặn béo.",
+      "base_price": 65000,
+      "image": "/uploads/product-1791184172933-476533.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 4,
+      "category_name": "Premium Botanical Tea",
+      "rating": 0,
+      "review_count": 0,
       "sizes": [
         {
-          "id": 25,
+          "id": 19,
           "size_name": "S",
           "extra_price": 0
         },
@@ -1520,28 +1145,429 @@
           "extra_price": 10000
         },
         {
-          "id": 75,
+          "id": 81,
           "size_name": "L",
           "extra_price": 20000
         }
-      ]
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": 20,
+      "product_code": "AUR-MAT-001",
+      "name": "Latte Trà Xanh",
+      "slug": "latte-tra-xanh",
+      "description": "Bột trà xanh Uji Nhật Bản thượng hạng đánh cùng sữa tươi, giữ lại vị chát nhẹ tinh tế và màu xanh ngọc bích nguyên bản.",
+      "base_price": 69000,
+      "image": "/uploads/product-1791184212725-340058.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 5,
+      "category_name": "Heritage Uji Matcha",
+      "rating": 5,
+      "review_count": 1,
+      "sizes": [
+        {
+          "id": 20,
+          "size_name": "S",
+          "extra_price": 0
+        },
+        {
+          "id": 51,
+          "size_name": "M",
+          "extra_price": 10000
+        },
+        {
+          "id": 82,
+          "size_name": "L",
+          "extra_price": 20000
+        }
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": 21,
+      "product_code": "AUR-MAT-002",
+      "name": "Trà Xanh Dâu",
+      "slug": "tra-xanh-dau",
+      "description": "Sự kết hợp độc đáo giữa tầng dâu tây dã ngoại chua ngọt và lớp matcha đậm đà, mang đến trải nghiệm thị giác và vị giác đầy sinh động.",
+      "base_price": 75000,
+      "image": "/uploads/product-1791184240930-873239.jpg",
+      "status": "ACTIVE",
+      "is_featured": 1,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 5,
+      "category_name": "Heritage Uji Matcha",
+      "rating": 0,
+      "review_count": 0,
+      "sizes": [
+        {
+          "id": 21,
+          "size_name": "S",
+          "extra_price": 0
+        },
+        {
+          "id": 52,
+          "size_name": "M",
+          "extra_price": 10000
+        },
+        {
+          "id": 83,
+          "size_name": "L",
+          "extra_price": 20000
+        }
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": 22,
+      "product_code": "AUR-MAT-003",
+      "name": "Trà Xanh Dừa",
+      "slug": "tra-xanh-dua",
+      "description": "Lớp tuyết dừa non thanh mát ôm trọn nền trà xanh Uji, tạo nên thức uống giải nhiệt hoàn hảo với hương vị tinh khôi.",
+      "base_price": 72000,
+      "image": "/uploads/product-1791184260714-110973.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 5,
+      "category_name": "Heritage Uji Matcha",
+      "rating": 0,
+      "review_count": 0,
+      "sizes": [
+        {
+          "id": 22,
+          "size_name": "S",
+          "extra_price": 0
+        },
+        {
+          "id": 53,
+          "size_name": "M",
+          "extra_price": 10000
+        },
+        {
+          "id": 84,
+          "size_name": "L",
+          "extra_price": 20000
+        }
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": 23,
+      "product_code": "AUR-NC-001",
+      "name": "Chocolate Bỉ",
+      "slug": "chocolate-bi",
+      "description": "Sô-cô-la Bỉ nguyên chất đun chảy cùng sữa ấm, mang đến hương vị đậm đặc, sánh mịn và đắng ngọt vương vấn.",
+      "base_price": 65000,
+      "image": "/uploads/product-1791184310927-845683.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 6,
+      "category_name": "Non-Coffee",
+      "rating": 0,
+      "review_count": 0,
+      "sizes": [
+        {
+          "id": 23,
+          "size_name": "S",
+          "extra_price": 0
+        },
+        {
+          "id": 54,
+          "size_name": "M",
+          "extra_price": 10000
+        },
+        {
+          "id": 85,
+          "size_name": "L",
+          "extra_price": 20000
+        }
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": 24,
+      "product_code": "AUR-NC-002",
+      "name": "Sữa Vani",
+      "slug": "sua-vani",
+      "description": "Thức uống êm dịu từ sữa tươi nguyên bản được ướp hương vani tự nhiên, mang đến cảm giác thư thái tuyệt đối.",
+      "base_price": 59000,
+      "image": "/uploads/product-1791184374554-646026.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 6,
+      "category_name": "Non-Coffee",
+      "rating": 0,
+      "review_count": 0,
+      "sizes": [
+        {
+          "id": 24,
+          "size_name": "S",
+          "extra_price": 0
+        },
+        {
+          "id": 55,
+          "size_name": "M",
+          "extra_price": 10000
+        },
+        {
+          "id": 86,
+          "size_name": "L",
+          "extra_price": 20000
+        }
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": 25,
+      "product_code": "AUR-NC-003",
+      "name": "Kem Caramel Muối",
+      "slug": "kem-caramel-muoi",
+      "description": "Chất kem lạnh dẻo mịn phong cách Ý hòa quyện cùng sốt caramel thủ công và những tinh thể muối biển lấp lánh.",
+      "base_price": 68000,
+      "image": "/uploads/product-1791184411399-667434.jpg",
+      "status": "ACTIVE",
+      "is_featured": 0,
+      "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 6,
+      "category_name": "Non-Coffee",
+      "rating": 0,
+      "review_count": 0,
+      "sizes": [
+        {
+          "id": 25,
+          "size_name": "S",
+          "extra_price": 0
+        },
+        {
+          "id": 56,
+          "size_name": "M",
+          "extra_price": 10000
+        },
+        {
+          "id": 87,
+          "size_name": "L",
+          "extra_price": 20000
+        }
+      ],
+      "addons": [
+        {
+          "id": 1,
+          "name": "Thêm shot Espresso",
+          "price": 15000
+        },
+        {
+          "id": 2,
+          "name": "Kem",
+          "price": 10000
+        },
+        {
+          "id": 3,
+          "name": "Sữa",
+          "price": 10000
+        },
+        {
+          "id": 4,
+          "name": "Caramel",
+          "price": 10000
+        },
+        {
+          "id": 5,
+          "name": "Trân châu",
+          "price": 12000
+        }
+      ],
+      "reviews": []
     },
     {
       "id": 26,
-      "category_id": 7,
       "product_code": "AUR-BAK-001",
       "name": "Bánh Sừng Bò Bơ",
-      "slug": "butter-croissant",
-      "description": "Bánh Sừng Bò Bơ được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
+      "slug": "banh-sung-bo-bo",
+      "description": "Chiếc bánh sừng bò chuẩn Pháp với vỏ ngoài vàng ruộm, giòn rụm, ẩn chứa ngàn lớp ruột bánh thơm lừng bơ hảo hạng.",
       "base_price": 45000,
-      "image": null,
+      "image": "/uploads/product-1791184447891-114001.jpg",
       "status": "ACTIVE",
       "is_featured": 1,
       "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 7,
       "category_name": "Bánh ngọt",
       "rating": 0,
       "review_count": 0,
-      "reviews": [],
+      "sizes": [],
       "addons": [
         {
           "id": 1,
@@ -1569,24 +1595,25 @@
           "price": 12000
         }
       ],
-      "sizes": []
+      "reviews": []
     },
     {
       "id": 27,
-      "category_id": 7,
       "product_code": "AUR-BAK-002",
       "name": "Bánh Sừng Bò Hạnh Nhân",
-      "slug": "almond-croissant",
-      "description": "Bánh Sừng Bò Hạnh Nhân được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
+      "slug": "banh-sung-bo-hanh-nhan",
+      "description": "Biến tấu ngọt ngào với lớp hạnh nhân cắt lát nướng vàng ươm và nhân kem hạnh nhân béo ngậy giấu kín bên trong.",
       "base_price": 52000,
-      "image": null,
+      "image": "/uploads/product-1791184467411-668012.jpg",
       "status": "ACTIVE",
       "is_featured": 0,
       "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 7,
       "category_name": "Bánh ngọt",
       "rating": 0,
       "review_count": 0,
-      "reviews": [],
+      "sizes": [],
       "addons": [
         {
           "id": 1,
@@ -1614,24 +1641,25 @@
           "price": 12000
         }
       ],
-      "sizes": []
+      "reviews": []
     },
     {
       "id": 28,
-      "category_id": 8,
       "product_code": "AUR-DES-001",
       "name": "Tiramisu",
       "slug": "tiramisu",
-      "description": "Tiramisu được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
+      "description": "Từng lớp bánh mềm đẫm vị espresso xen kẽ cùng kem phô mai mascarpone béo ngậy, phủ nhẹ lớp bột cacao đắng nguyên bản.",
       "base_price": 65000,
-      "image": null,
+      "image": "/uploads/product-1791184493194-526276.jpg",
       "status": "ACTIVE",
       "is_featured": 1,
       "is_bestseller": 1,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 8,
       "category_name": "Tráng miệng",
       "rating": 0,
       "review_count": 0,
-      "reviews": [],
+      "sizes": [],
       "addons": [
         {
           "id": 1,
@@ -1659,24 +1687,25 @@
           "price": 12000
         }
       ],
-      "sizes": []
+      "reviews": []
     },
     {
       "id": 29,
-      "category_id": 8,
       "product_code": "AUR-DES-002",
       "name": "Bánh Phô Mai Basque",
-      "slug": "basque-cheesecake",
-      "description": "Bánh Phô Mai Basque được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
+      "slug": "banh-pho-mai-basque",
+      "description": "Chiếc bánh phô mai nướng cháy với vẻ ngoài mộc mạc, ẩn chứa phần nhân mềm tan, béo ngậy với hương caramel đặc trưng.",
       "base_price": 68000,
-      "image": null,
+      "image": "/uploads/product-1791184524836-997400.jpg",
       "status": "ACTIVE",
       "is_featured": 0,
       "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 8,
       "category_name": "Tráng miệng",
       "rating": 0,
       "review_count": 0,
-      "reviews": [],
+      "sizes": [],
       "addons": [
         {
           "id": 1,
@@ -1704,24 +1733,25 @@
           "price": 12000
         }
       ],
-      "sizes": []
+      "reviews": []
     },
     {
       "id": 30,
-      "category_id": 8,
       "product_code": "AUR-DES-003",
-      "name": "Bánh Muffin Sô-cô-la",
-      "slug": "chocolate-muffin",
-      "description": "Bánh Muffin Sô-cô-la được Aurelis hoàn thiện với hương vị cân bằng, tinh tế và hậu vị dễ nhớ.",
+      "name": "Bánh Muffin Chocolate",
+      "slug": "banh-muffin-chocolate",
+      "description": "Cốt bánh muffin mềm ẩm, ôm trọn dòng thác sô-cô-la nóng hổi trào ra ngay khi chạm muỗng.",
       "base_price": 48000,
-      "image": null,
+      "image": "/uploads/product-1791184545755-107322.jpg",
       "status": "ACTIVE",
       "is_featured": 0,
       "is_bestseller": 0,
+      "created_at": "2026-10-04T11:18:06.000Z",
+      "category_id": 8,
       "category_name": "Tráng miệng",
       "rating": 0,
       "review_count": 0,
-      "reviews": [],
+      "sizes": [],
       "addons": [
         {
           "id": 1,
@@ -1749,60 +1779,60 @@
           "price": 12000
         }
       ],
-      "sizes": []
+      "reviews": []
     }
   ],
   "categories": [
     {
       "id": 1,
-      "name": "Đặc trưng",
-      "slug": "signature",
-      "description": "Những thức uống đặc trưng mang dấu ấn riêng của Aurelis.",
+      "name": "Aurelis Signatures",
+      "slug": "aurelis-signatures",
+      "description": "Bản giao hưởng của những nốt hương độc bản, mang đậm triết lý nghệ thuật và dấu ấn tinh tế chỉ có tại không gian Aurelis.",
       "display_order": 1,
       "status": "ACTIVE",
       "image": null
     },
     {
       "id": 2,
-      "name": "Cà phê Espresso",
-      "slug": "espresso",
-      "description": "Các thức uống kinh điển được pha trên nền Espresso.",
+      "name": "Classic Espresso",
+      "slug": "classic-espresso",
+      "description": "Nghệ thuật chiết xuất thủ công chuẩn Ý, đánh thức mọi giác quan qua từng dải hương nguyên bản và lớp crema sánh mịn tuyệt hảo.",
       "display_order": 2,
       "status": "ACTIVE",
       "image": null
     },
     {
       "id": 3,
-      "name": "Cà phê ủ lạnh",
-      "slug": "cold-brew",
-      "description": "Cà phê ủ lạnh chậm, vị êm và hậu vị thanh.",
+      "name": "Artisan Cold Brew",
+      "slug": "artisan-cold-brew",
+      "description": "Kết tinh của sự kiên nhẫn qua nhiều giờ ủ lạnh tĩnh lặng, khơi dậy dư vị mộc mạc, êm ái và thanh khiết tựa sương mai.",
       "display_order": 3,
       "status": "ACTIVE",
       "image": null
     },
     {
       "id": 4,
-      "name": "Trà",
-      "slug": "tea",
-      "description": "Trà và trái cây thanh mát, cân bằng vị giác.",
+      "name": "Premium Botanical Tea",
+      "slug": "premium-botanical-tea",
+      "description": "Chuyến viễn du của vị giác qua những búp trà thượng hạng và hoa trái tươi mát, mang đến một khoảng không gian êm đềm, thanh tao.",
       "display_order": 4,
       "status": "ACTIVE",
       "image": null
     },
     {
       "id": 5,
-      "name": "Trà xanh Matcha",
-      "slug": "matcha",
-      "description": "Các thức uống trà xanh Matcha tuyển chọn chất lượng cao.",
+      "name": "Heritage Uji Matcha",
+      "slug": "heritage-uji-matcha",
+      "description": "Tuyển chọn khắt khe từ những đồi trà danh tiếng, chắt chiu sắc xanh ngọc bích nguyên sơ cùng vị chát nhẹ tinh tế đầy chiều sâu.",
       "display_order": 5,
       "status": "ACTIVE",
       "image": null
     },
     {
       "id": 6,
-      "name": "Không cà phê",
+      "name": "Non-Coffee",
       "slug": "non-coffee",
-      "description": "Thức uống từ sô-cô-la, sữa và các hương vị không chứa cà phê.",
+      "description": "Điểm chạm ngọt ngào từ sô-cô-la Bỉ thượng hạng và dòng sữa êm ái, xoa dịu tâm hồn trong những khoảnh khắc cần sự vỗ về.",
       "display_order": 6,
       "status": "ACTIVE",
       "image": null
@@ -1834,10 +1864,10 @@
       "address": "88 Lạch Tray, Ngô Quyền, Hải Phòng",
       "phone": "02253686868",
       "email": "lachtray@aureliscoffee.com",
-      "opening_time": "07:00",
-      "closing_time": "23:00",
+      "opening_time": "07:00:00",
+      "closing_time": "23:00:00",
       "status": "ACTIVE",
-      "image": null
+      "image": "/uploads/branch-1791174369035-806500.png"
     },
     {
       "id": 2,
@@ -1846,10 +1876,10 @@
       "address": "42 Trần Phú, Ngô Quyền, Hải Phòng",
       "phone": "02253696868",
       "email": "tranphu@aureliscoffee.com",
-      "opening_time": "07:00",
-      "closing_time": "23:00",
+      "opening_time": "07:00:00",
+      "closing_time": "23:00:00",
       "status": "ACTIVE",
-      "image": null
+      "image": "/uploads/branch-1791174377767-491228.png"
     },
     {
       "id": 3,
@@ -1858,10 +1888,10 @@
       "address": "18 Quảng An, Tây Hồ, Hà Nội",
       "phone": "0243686868",
       "email": "tayho@aureliscoffee.com",
-      "opening_time": "07:00",
-      "closing_time": "23:30",
+      "opening_time": "07:00:00",
+      "closing_time": "23:30:00",
       "status": "ACTIVE",
-      "image": null
+      "image": "/uploads/branch-1791174384910-954301.png"
     },
     {
       "id": 4,
@@ -1870,21 +1900,21 @@
       "address": "21 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
       "phone": "0243696868",
       "email": "hoankiem@aureliscoffee.com",
-      "opening_time": "07:00",
-      "closing_time": "23:30",
+      "opening_time": "07:00:00",
+      "closing_time": "23:30:00",
       "status": "ACTIVE",
-      "image": null
+      "image": "/uploads/branch-1791174390436-355782.png"
     }
   ],
   "settings": {
-    "logo": "/uploads/brand-logo.svg",
-    "hero": "/uploads/hero-background.webp",
-    "images/story": "/uploads/story-image.webp",
-    "images/closing": "/uploads/closing-image.webp",
-    "images/menuHero": "/uploads/menu-hero.webp",
-    "images/storyHero": "/uploads/story-hero.webp",
-    "images/storyCraft": "/uploads/story-craft.webp",
-    "images/storesHero": "/uploads/stores-hero.webp",
-    "images/reservationHero": "/uploads/reservation-hero.webp"
+    "logo": "/uploads/brand-logo.svg?v=1797881729389.8103",
+    "hero": "/uploads/hero-background.webp?v=1797881729411.8357",
+    "images/story": "/uploads/story-image.webp?v=1797881729650.4753",
+    "images/closing": "/uploads/closing-image.webp?v=1797881729405.3315",
+    "images/menuHero": "/uploads/menu-hero.webp?v=1797881729419.3494",
+    "images/storyHero": "/uploads/story-hero.webp?v=1797881729642.959",
+    "images/storyCraft": "/uploads/story-craft.webp?v=1797881729634.8206",
+    "images/storesHero": "/uploads/stores-hero.webp?v=1797881729630.3076",
+    "images/reservationHero": "/uploads/reservation-hero.webp?v=1797881729618.6646"
   }
 }

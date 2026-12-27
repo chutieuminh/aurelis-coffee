@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ensureGsapRegistered, gsap, prefersReducedMotion } from '../../motion/gsapSetup';
+import BrandLogo from './BrandLogo';
 
 const SESSION_KEY = 'aurelis_intro_seen_v1';
 
@@ -37,7 +38,7 @@ export default function Preloader() {
         { strokeDashoffset: 0, opacity: 1, duration: 0.72, ease: 'power2.inOut' },
       )
         .fromTo(
-          '.aurelis-preloader-letter',
+          '.aurelis-preloader-logo',
           { opacity: 0, scale: 0.88 },
           { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' },
           '-=0.42',
@@ -96,7 +97,9 @@ export default function Preloader() {
               transform="rotate(-90 40 40)"
             />
           </svg>
-          <span className="aurelis-preloader-letter brand-display">A</span>
+          <div className="aurelis-preloader-logo">
+            <BrandLogo compact imageOnly />
+          </div>
         </div>
         <div className="aurelis-preloader-wordmark brand-display">
           {'AURELIS'.split('').map((char, idx) => (

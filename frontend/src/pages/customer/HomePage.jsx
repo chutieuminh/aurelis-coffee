@@ -137,6 +137,52 @@ function getTastingNote(product) {
   return 'Cân bằng · Hương rang mộc';
 }
 
+function HeroStorySwitcher() {
+  const [heroChapter, setHeroChapter] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroChapter((prev) => (prev + 1) % HERO_CHAPTERS.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentChapter = HERO_CHAPTERS[heroChapter];
+
+  return (
+    <aside className="hm-hero-switcher" aria-label="Khoảnh khắc Aurelis">
+      <div className="hm-switcher-head">
+        <span className="hm-switcher-mark">
+          <Coffee size={18} />
+        </span>
+        <div className="hm-switcher-meta">
+          <span>{currentChapter.eyebrow}</span>
+          <strong>{currentChapter.title}</strong>
+        </div>
+        <span className="hm-switcher-count">
+          {currentChapter.index} / 0{HERO_CHAPTERS.length}
+        </span>
+      </div>
+      <p className="hm-switcher-detail">{currentChapter.detail}</p>
+      <div className="hm-switcher-dots" role="tablist">
+        {HERO_CHAPTERS.map((chap, idx) => (
+          <button
+            key={chap.index}
+            type="button"
+            role="tab"
+            aria-selected={idx === heroChapter}
+            aria-label={`Xem khoảnh khắc ${chap.index}`}
+            className={`hm-switcher-dot${idx === heroChapter ? ' is-active' : ''}`}
+            onClick={() => setHeroChapter(idx)}
+          >
+            <span className="hm-switcher-dot-fill" />
+          </button>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
 function SectionHeading({ eyebrow, title, description, to, action }) {
   return (
     <div className="hm-section-heading" data-hm-reveal>
@@ -161,7 +207,6 @@ export default function HomePage() {
   const pageRef = useRef(null);
 
   const [search, setSearch] = useState('');
-  const [heroChapter, setHeroChapter] = useState(0);
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [activeCraftStep, setActiveCraftStep] = useState(0);
 
@@ -252,14 +297,6 @@ export default function HomePage() {
     return () => {
       active = false;
     };
-  }, []);
-
-  // Auto-cycle hero chapter every 6s
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setHeroChapter((prev) => (prev + 1) % HERO_CHAPTERS.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
   }, []);
 
   const categories = useMemo(() => {
@@ -441,19 +478,18 @@ export default function HomePage() {
         );
       });
 
-      // 7. Closing expanding curtain
+      // 7. Closing expanding curtain (pure GPU transform — no borderRadius repaint)
       gsap.fromTo(
         '.hm-closing-frame',
-        { scale: 0.92, borderRadius: '28px' },
+        { scale: 0.94 },
         {
           scale: 1,
-          borderRadius: '0px',
           ease: 'none',
           scrollTrigger: {
             trigger: '.hm-closing',
             start: 'top 90%',
-            end: 'top 20%',
-            scrub: 0.5,
+            end: 'top 25%',
+            scrub: true,
           },
         },
       );
@@ -491,7 +527,6 @@ export default function HomePage() {
     navigate(query ? `/menu?q=${encodeURIComponent(query)}` : '/menu');
   };
 
-  const currentChapter = HERO_CHAPTERS[heroChapter];
   const craftVisuals = [storyImage, craftImage, heroImage];
 
   return (
@@ -563,37 +598,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Interactive 01 / 03 Story Switcher */}
-          <aside className="hm-hero-switcher" aria-label="Khoảnh khắc Aurelis">
-            <div className="hm-switcher-head">
-              <span className="hm-switcher-mark">
-                <Coffee size={18} />
-              </span>
-              <div className="hm-switcher-meta">
-                <span>{currentChapter.eyebrow}</span>
-                <strong>{currentChapter.title}</strong>
-              </div>
-              <span className="hm-switcher-count">
-                {currentChapter.index} / 0{HERO_CHAPTERS.length}
-              </span>
-            </div>
-            <p className="hm-switcher-detail">{currentChapter.detail}</p>
-            <div className="hm-switcher-dots" role="tablist">
-              {HERO_CHAPTERS.map((chap, idx) => (
-                <button
-                  key={chap.index}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === heroChapter}
-                  aria-label={`Xem khoảnh khắc ${chap.index}`}
-                  className={`hm-switcher-dot${idx === heroChapter ? ' is-active' : ''}`}
-                  onClick={() => setHeroChapter(idx)}
-                >
-                  <span className="hm-switcher-dot-fill" />
-                </button>
-              ))}
-            </div>
-          </aside>
+          {/* Interactive 01 / 03 Story Switcher (isolated state) */}
+          <HeroStorySwitcher />
         </div>
 
         <button

@@ -74,6 +74,7 @@ export default function MenuPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
+  const [allCategoryCounts, setAllCategoryCounts] = useState({});
   const [cats, setCats] = useState([]);
   const [search, setSearch] = useState(searchParams.get('q') || '');
   const [category, setCategory] = useState(searchParams.get('category') || '');
@@ -123,7 +124,18 @@ export default function MenuPage() {
       );
       productService
         .list({ search, category: category || undefined, limit: 48 })
-        .then((r) => setProducts(r.data || []))
+        .then((r) => {
+          const rows = r.data || [];
+          setProducts(rows);
+          if (!category && !search.trim()) {
+            const counts = rows.reduce((acc, item) => {
+              const cid = String(item.category_id || '');
+              acc[cid] = (acc[cid] || 0) + 1;
+              return acc;
+            }, {});
+            setAllCategoryCounts(counts);
+          }
+        })
         .catch(() => {
           setProducts([]);
           setError(true);
@@ -151,15 +163,16 @@ export default function MenuPage() {
     [products, sort, favoritesOnly, favorites],
   );
 
-  const categoryCounts = useMemo(
-    () =>
-      products.reduce((counts, product) => {
-        const id = String(product.category_id || '');
-        counts[id] = (counts[id] || 0) + 1;
-        return counts;
-      }, {}),
-    [products],
-  );
+  const categoryCounts = useMemo(() => {
+    if (Object.keys(allCategoryCounts).length > 0 && !search.trim()) {
+      return allCategoryCounts;
+    }
+    return products.reduce((counts, product) => {
+      const id = String(product.category_id || '');
+      counts[id] = (counts[id] || 0) + 1;
+      return counts;
+    }, {});
+  }, [allCategoryCounts, products, search]);
 
   // Hero & Scroll Choreography
   useEffect(() => {

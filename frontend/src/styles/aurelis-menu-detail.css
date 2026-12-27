@@ -121,8 +121,7 @@
   padding: 24px 26px;
   border-radius: 20px;
   border: 1px solid rgba(228, 199, 157, 0.24);
-  background: rgba(25, 17, 13, 0.58);
-  backdrop-filter: blur(20px);
+  background: rgba(25, 17, 13, 0.82);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .mn-stat-kicker {
@@ -205,10 +204,9 @@
   margin-bottom: 36px;
   padding: 14px 18px;
   border-radius: 18px;
-  border: 1px solid rgba(43, 30, 26, 0.08);
-  background: rgba(251, 250, 247, 0.88);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 12px 32px rgba(43, 30, 26, 0.05);
+  border: 1px solid rgba(43, 30, 26, 0.09);
+  background: rgba(251, 250, 247, 0.97);
+  box-shadow: 0 10px 28px rgba(43, 30, 26, 0.05);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -396,8 +394,7 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(27, 19, 15, 0.5);
-  backdrop-filter: blur(8px);
+  background: rgba(27, 19, 15, 0.72);
   color: #f4efe7;
   display: grid;
   place-items: center;
@@ -423,8 +420,7 @@
   bottom: 14px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(251, 250, 247, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(251, 250, 247, 0.94);
   color: #4b3628;
   font-size: 10px;
   font-weight: 500;
@@ -901,8 +897,7 @@
   gap: 7px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(27, 19, 15, 0.62);
-  backdrop-filter: blur(10px);
+  background: rgba(27, 19, 15, 0.78);
   color: #f4efe7;
   font-size: 9.5px;
   letter-spacing: 0.18em;

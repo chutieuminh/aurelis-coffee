@@ -14,7 +14,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
 import PageTransition from '../components/common/PageTransition';
@@ -33,20 +33,17 @@ const links = [
   ['/reservation', 'Đặt bàn'],
 ];
 
-function CustomerShell() {
+const HERO_OVERLAY_ROUTES = ['/', '/menu', '/story', '/stores'];
+
+const SiteHeader = memo(function SiteHeader({ pathname, hasHeroOverlay }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const cart = useCart();
-  const { scrollTo } = useSmoothScroll();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [cartBump, setCartBump] = useState(false);
   const prevCartCount = useRef(cart.count);
-  const footerRef = useRef(null);
 
-  const isHome = pathname === '/';
-  const hasHeroOverlay = ['/', '/menu', '/story', '/stores'].includes(pathname);
   const isTransparent = hasHeroOverlay && !scrolled && !menuOpen;
 
   const accountPath =
@@ -64,15 +61,23 @@ function CustomerShell() {
   const linkClass = ({ isActive }) => `aurelis-nav-link${isActive ? ' is-active' : ''}`;
 
   useEffect(() => {
-    scrollTo(0, { immediate: true });
     setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 44);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const next = window.scrollY > 44;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    onScroll();
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -89,40 +94,8 @@ function CustomerShell() {
     return undefined;
   }, [cart.count]);
 
-  useEffect(() => {
-    if (!footerRef.current || prefersReducedMotion()) return undefined;
-    ensureGsapRegistered();
-
-    const ctx = gsap.context(() => {
-      gsap.from('.aurelis-footer-inner > section', {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 86%',
-          once: true,
-        },
-      });
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, [pathname]);
-
-  useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener('load', refresh);
-    return () => window.removeEventListener('load', refresh);
-  }, []);
-
   return (
-    <div className={`aurelis-site${hasHeroOverlay ? ' is-home-route' : ''}`}>
-      {isHome && <Preloader />}
-      <ScrollProgress />
-
+    <>
       <div className={`aurelis-topline${scrolled || hasHeroOverlay ? ' is-collapsed' : ''}`}>
         <div className="aurelis-topline-inner">
           <span>
@@ -256,6 +229,56 @@ function CustomerShell() {
           </div>
         </div>
       </header>
+    </>
+  );
+});
+
+function CustomerShell() {
+  const { pathname } = useLocation();
+  const { scrollTo } = useSmoothScroll();
+  const footerRef = useRef(null);
+
+  const isHome = pathname === '/';
+  const hasHeroOverlay = HERO_OVERLAY_ROUTES.includes(pathname);
+
+  useEffect(() => {
+    scrollTo(0, { immediate: true });
+  }, [pathname, scrollTo]);
+
+  useEffect(() => {
+    if (!footerRef.current || prefersReducedMotion()) return undefined;
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      gsap.from('.aurelis-footer-inner > section', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, [pathname]);
+
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
+    return () => window.removeEventListener('load', refresh);
+  }, []);
+
+  return (
+    <div className={`aurelis-site${hasHeroOverlay ? ' is-home-route' : ''}`}>
+      {isHome && <Preloader />}
+      <ScrollProgress />
+      <SiteHeader pathname={pathname} hasHeroOverlay={hasHeroOverlay} />
 
       <main className="aurelis-main">
         <PageTransition>

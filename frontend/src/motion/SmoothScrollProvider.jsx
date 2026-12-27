@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { createContext, useContext, useEffect, useRef } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { ensureGsapRegistered, gsap, prefersReducedMotion, ScrollTrigger } from './gsapSetup';
 
 const SmoothScrollContext = createContext({
@@ -15,11 +15,10 @@ export function SmoothScrollProvider({ children }) {
     if (prefersReducedMotion()) return undefined;
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.25,
     });
 
     lenisRef.current = lenis;
@@ -29,7 +28,7 @@ export function SmoothScrollProvider({ children }) {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(onTick);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     return () => {
       gsap.ticker.remove(onTick);
@@ -38,19 +37,20 @@ export function SmoothScrollProvider({ children }) {
     };
   }, []);
 
-  const value = {
-    scrollTo: (target, options = {}) => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, options);
-      } else if (typeof target === 'number') {
-        window.scrollTo({ top: target, behavior: options.immediate ? 'auto' : 'smooth' });
-      } else if (typeof target === 'string') {
-        const el = document.querySelector(target);
-        if (el) el.scrollIntoView({ behavior: options.immediate ? 'auto' : 'smooth' });
-      }
-    },
-    getLenis: () => lenisRef.current,
-  };
+  const scrollTo = useCallback((target, options = {}) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, options);
+    } else if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: options.immediate ? 'auto' : 'smooth' });
+    } else if (typeof target === 'string') {
+      const el = document.querySelector(target);
+      if (el) el.scrollIntoView({ behavior: options.immediate ? 'auto' : 'smooth' });
+    }
+  }, []);
+
+  const getLenis = useCallback(() => lenisRef.current, []);
+
+  const value = useMemo(() => ({ scrollTo, getLenis }), [scrollTo, getLenis]);
 
   return <SmoothScrollContext.Provider value={value}>{children}</SmoothScrollContext.Provider>;
 }

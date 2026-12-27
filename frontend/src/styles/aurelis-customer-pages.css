@@ -46,8 +46,7 @@
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(228, 199, 157, 0.25);
-  background: rgba(25, 17, 13, 0.56);
-  backdrop-filter: blur(12px);
+  background: rgba(25, 17, 13, 0.8);
   color: #e4c79d;
   font-size: 9.5px;
   letter-spacing: 0.22em;
@@ -401,8 +400,7 @@
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
+  background: rgba(25, 17, 13, 0.72);
   border: 1px solid rgba(228, 199, 157, 0.3);
   color: #e4c79d;
   font-size: 11px;

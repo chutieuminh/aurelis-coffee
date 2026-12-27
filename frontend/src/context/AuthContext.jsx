@@ -34,8 +34,10 @@ export function AuthProvider({ children }) {
       })
       .catch(() => {
         if (!active) return;
-        localStorage.removeItem('aurelis_token');
-        localStorage.removeItem('aurelis_user');
+        for (const storage of [localStorage, sessionStorage]) {
+          storage.removeItem('aurelis_token');
+          storage.removeItem('aurelis_user');
+        }
         setUser(null);
       })
       .finally(() => {

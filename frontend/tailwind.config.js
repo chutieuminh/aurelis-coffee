@@ -11,7 +11,10 @@ export default {
         gold: '#B38B59',
         charcoal: '#242424',
       },
-      fontFamily: { display: ['Georgia', 'serif'], body: ['Inter', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        body: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+      },
     },
   },
   plugins: [],

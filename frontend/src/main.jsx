@@ -7,6 +7,9 @@ import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import './index.css';
+import './styles/aurelis-motion.css';
+import './styles/aurelis-menu-detail.css';
+import './styles/aurelis-customer-pages.css';
 
 const demo = import.meta.env.VITE_DEMO_MODE === 'true';
 const Router = demo ? HashRouter : BrowserRouter;

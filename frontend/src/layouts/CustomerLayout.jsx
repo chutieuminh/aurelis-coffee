@@ -14,12 +14,16 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
 import PageTransition from '../components/common/PageTransition';
+import Preloader from '../components/common/Preloader';
+import ScrollProgress from '../components/common/ScrollProgress';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { ensureGsapRegistered, gsap, prefersReducedMotion, ScrollTrigger } from '../motion/gsapSetup';
+import { SmoothScrollProvider, useSmoothScroll } from '../motion/SmoothScrollProvider';
 
 const links = [
   ['/', 'Trang chủ'],
@@ -29,12 +33,22 @@ const links = [
   ['/reservation', 'Đặt bàn'],
 ];
 
-export default function CustomerLayout() {
+function CustomerShell() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const cart = useCart();
+  const { scrollTo } = useSmoothScroll();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [cartBump, setCartBump] = useState(false);
+  const prevCartCount = useRef(cart.count);
+  const footerRef = useRef(null);
+
+  const isHome = pathname === '/';
+  const hasHeroOverlay = ['/', '/menu', '/story', '/stores'].includes(pathname);
+  const isTransparent = hasHeroOverlay && !scrolled && !menuOpen;
+
   const accountPath =
     user?.role === 'CUSTOMER'
       ? '/account'
@@ -45,16 +59,71 @@ export default function CustomerLayout() {
           : user
             ? '/admin/dashboard'
             : '/login';
+
   const closeMenu = () => setMenuOpen(false);
   const linkClass = ({ isActive }) => `aurelis-nav-link${isActive ? ' is-active' : ''}`;
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    scrollTo(0, { immediate: true });
+    setMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 44);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (cart.count !== prevCartCount.current) {
+      prevCartCount.current = cart.count;
+      if (cart.count > 0) {
+        setCartBump(true);
+        const timer = window.setTimeout(() => setCartBump(false), 420);
+        return () => window.clearTimeout(timer);
+      }
+    }
+    return undefined;
+  }, [cart.count]);
+
+  useEffect(() => {
+    if (!footerRef.current || prefersReducedMotion()) return undefined;
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      gsap.from('.aurelis-footer-inner > section', {
+        y: 28,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, [pathname]);
+
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
+    return () => window.removeEventListener('load', refresh);
+  }, []);
+
   return (
-    <div className="aurelis-site">
-      <div className="aurelis-topline">
+    <div className={`aurelis-site${hasHeroOverlay ? ' is-home-route' : ''}`}>
+      {isHome && <Preloader />}
+      <ScrollProgress />
+
+      <div className={`aurelis-topline${scrolled || hasHeroOverlay ? ' is-collapsed' : ''}`}>
         <div className="aurelis-topline-inner">
           <span>
             <Clock3 size={12} /> Mỗi ngày, 07:00 – 22:00
@@ -65,7 +134,10 @@ export default function CustomerLayout() {
           </a>
         </div>
       </div>
-      <header className="aurelis-header">
+
+      <header
+        className={`aurelis-header${isTransparent ? ' is-transparent' : ' is-solid'}${scrolled ? ' is-scrolled' : ''}`}
+      >
         <div className="aurelis-header-inner">
           <Link
             to="/"
@@ -73,9 +145,10 @@ export default function CustomerLayout() {
             aria-label="Aurelis Coffee — Trang chủ"
             onClick={closeMenu}
           >
-            <BrandLogo />
+            <BrandLogo light={isTransparent} />
             <span className="aurelis-brand-note">THE ART OF LINGERING</span>
           </Link>
+
           <nav className="aurelis-nav" aria-label="Điều hướng chính">
             {links.map(([to, label]) => (
               <NavLink key={to} end={to === '/'} to={to} className={linkClass}>
@@ -83,12 +156,18 @@ export default function CustomerLayout() {
               </NavLink>
             ))}
           </nav>
+
           <div className="aurelis-actions">
             <Link to="/cart" className="aurelis-icon-link" aria-label="Giỏ hàng" title="Giỏ hàng">
               <ShoppingBag size={18} />
               <span>Giỏ hàng</span>
-              {cart.count > 0 && <b className="aurelis-cart-count">{cart.count}</b>}
+              {cart.count > 0 && (
+                <b className={`aurelis-cart-count${cartBump ? ' is-bumping' : ''}`}>
+                  {cart.count}
+                </b>
+              )}
             </Link>
+
             <div className="aurelis-account-menu">
               <Link
                 to={accountPath}
@@ -124,6 +203,7 @@ export default function CustomerLayout() {
                 </div>
               )}
             </div>
+
             <button
               className="aurelis-mobile-toggle"
               aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
@@ -134,6 +214,7 @@ export default function CustomerLayout() {
             </button>
           </div>
         </div>
+
         <div className={`aurelis-mobile-menu${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen}>
           <nav aria-label="Điều hướng điện thoại">
             {links.map(([to, label], index) => (
@@ -164,7 +245,7 @@ export default function CustomerLayout() {
                     navigate('/');
                   }}
                 >
-                  <UserRound size={16} /> Đăng xuất <ArrowRight size={15} />
+                  <LogOut size={16} /> Đăng xuất <ArrowRight size={15} />
                 </button>
               </>
             )}
@@ -175,12 +256,14 @@ export default function CustomerLayout() {
           </div>
         </div>
       </header>
+
       <main className="aurelis-main">
         <PageTransition>
           <Outlet />
         </PageTransition>
       </main>
-      <footer className="aurelis-footer">
+
+      <footer ref={footerRef} className="aurelis-footer">
         <div className="aurelis-footer-top">
           <div className="aurelis-footer-watermark" aria-hidden="true">
             <BrandLogo light compact imageOnly />
@@ -276,5 +359,13 @@ export default function CustomerLayout() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function CustomerLayout() {
+  return (
+    <SmoothScrollProvider>
+      <CustomerShell />
+    </SmoothScrollProvider>
   );
 }

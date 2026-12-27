@@ -1,5 +1,5 @@
 import { Button, Drawer, Form, Input, InputNumber, Select, message } from 'antd';
-import { Armchair, Plus, RefreshCw, Sparkles, Users } from 'lucide-react';
+import { Armchair, CheckCircle2, Plus, RefreshCw, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { branchService } from '../../services/branchService';
 import { tableService } from '../../services/tableService';
@@ -188,7 +188,7 @@ export default function TablesPage() {
                         onClick={() => status(t, 'AVAILABLE')}
                         className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-white/70 px-2 py-2 text-xs font-semibold"
                       >
-                        <Sparkles size={13} />
+                        <CheckCircle2 size={13} />
                         Đã vệ sinh
                       </button>
                     )}
